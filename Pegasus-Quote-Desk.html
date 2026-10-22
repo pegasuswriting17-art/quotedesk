@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pegasus Quote Desk</title>
+  <meta name="description" content="Financial analytics, book production planning, and deal negotiation platform for self-publishing authors.">
+  <meta property="og:title" content="Pegasus Quote Desk">
+  <meta property="og:description" content="Financial analytics, book production planning, and deal negotiation platform for self-publishing authors.">
+  <meta property="og:type" content="website">
+
+  <!-- Primary Typeface: Helvetica Now Text -->
+  <link rel="stylesheet" href="https://db.onlinewebfonts.com/c/08e020de1811ec4489f82d1247a42c09?family=Helvetica+Now+Text">
+
+  <style>
+    :root {
+      --bg-canvas: #070605;
+      --bg-secondary: #100D0C;
+      --bg-card: #141110;
+      --bg-card-elevated: #1A1615;
+      --bg-inset: #1C1816;
+      --bg-hover: rgba(255, 255, 255, 0.04);
+
+      --tx-primary: #F5F5F5;
+      --tx-secondary: #A8A29E;
+      --tx-muted: #78716C;
+
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-focus: #FF8F93;
+      --border-elevated: rgba(255, 255, 255, 0.15);
+
+      --coral: #FF8F93;
+      --red: #F74750;
+      --salmon: #FF9271;
+      --pink: #E9699B;
+      --yellow: #FFE995;
+
+      --status-ok: #86EFAC;
+      --status-ok-bg: rgba(34, 197, 94, 0.1);
+      --status-am: #FFE995;
+      --status-am-bg: rgba(255, 233, 149, 0.09);
+      --status-bad: #FF8F93;
+      --status-bad-bg: rgba(247, 71, 80, 0.14);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+
+      --font-stack: "Helvetica Now Text", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --transition-curve: cubic-bezier(0.16, 1, 0.3, 1);
+
+      color-scheme: dark;
+      box-sizing: border-box;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--bg-canvas);
+      color: var(--tx-primary);
+      font-family: var(--font-stack);
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg-canvas);
+      color: var(--tx-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 60px;
+    }
+
+    /* Fullscreen Hero Section */
+    .hero-fullscreen {
+      height: 100vh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      z-index: 10;
+    }
+
+    .hero-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.25);
+      backdrop-filter: brightness(0.9);
+      -webkit-backdrop-filter: brightness(0.9);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 3;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-title {
+      color: #fff;
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .hero-sub {
+      display: block;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: clamp(1.1rem, 2.5vw, 2.2rem);
+      font-weight: 300;
+      margin-top: 16px;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .btn-proceed {
+      margin-top: 40px;
+      padding: 14px 38px;
+      background: #fff;
+      color: #070605;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 9999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.3s var(--transition-curve);
+    }
+
+    .btn-proceed:hover {
+      background: rgba(255, 255, 255, 0.92);
+      transform: scale(1.05);
+      box-shadow: 0 14px 40px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-proceed:active {
+      transform: scale(0.96);
+    }
+
+    /* Tool Workspace Shell */
+    .app-shell {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 48px 24px 60px;
+    }
+
+    @media (max-width: 768px) {
+      .app-shell {
+        padding: 30px 14px 40px;
+      }
+    }
+
+    /* Tool Header Bar */
+    .tool-header {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--tx-primary);
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--tx-secondary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 500;
+      display: block;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-inset);
+      color: var(--tx-primary);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.2s var(--transition-curve);
+    }
+
+    button:hover {
+      background: var(--bg-card-elevated);
+      border-color: var(--border-elevated);
+      color: #fff;
+    }
+
+    .ban {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #D6D3D1;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .ban-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      margin-top: 6px;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px var(--coral);
+    }
+
+    /* 10 Overview Summary Metric Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 14px 0 20px;
+    }
+
+    @media (max-width: 1200px) {
+      .cards { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .cards { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      .cards { grid-template-columns: 1fr; }
+    }
+
+    .c {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 94px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s var(--transition-curve), border-color 0.2s var(--transition-curve);
+    }
+
+    .c:hover {
+      border-color: var(--border-elevated);
+      transform: translateY(-2px);
+    }
+
+    .c span {
+      order: 1;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tx-secondary);
+      margin-bottom: 8px;
+    }
+
+    .c b {
+      order: 2;
+      display: block;
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--tx-primary);
+      font-variant-numeric: tabular-nums;
+      overflow-wrap: anywhere;
+      line-height: 1.15;
+    }
+
+    .c b.sm {
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    .c .int {
+      order: 3;
+      font-size: 11.5px;
+      color: var(--coral);
+      margin-top: 6px;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #sum .c:nth-child(1) b { color: var(--coral); }
+    #sum .c:nth-child(4) b { color: var(--yellow); }
+    #sum .c:nth-child(5) b { color: var(--yellow); }
+    #sum .c:nth-child(6) b { color: var(--salmon); }
+    #sum .c:nth-child(7) b { color: var(--coral); }
+    #sum .c:nth-child(10) b { color: var(--pink); }
+
+    /* Segmented Navigation */
+    .nav-wrapper {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      background: rgba(7, 6, 5, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 6px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 24px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar { display: none; }
+
+    nav button {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--tx-secondary);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.2s var(--transition-curve);
+    }
+
+    nav button:hover {
+      color: var(--tx-primary);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    nav button.on {
+      background: #25201D;
+      color: var(--tx-primary);
+      font-weight: 600;
+      border: 1px solid var(--border-elevated);
+      position: relative;
+    }
+
+    nav button.on::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 18%;
+      right: 18%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--coral), var(--pink));
+      border-radius: 2px;
+    }
+
+    /* Sections */
+    .sec {
+      display: none;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 28px 32px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+      animation: fadeIn 0.28s var(--transition-curve);
+    }
+
+    .sec.on { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--tx-primary);
+      margin-bottom: 6px;
+    }
+
+    h3 {
+      font-size: 13.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--coral);
+      margin: 28px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3::before {
+      content: "";
+      width: 4px;
+      height: 14px;
+      background: var(--coral);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    p.s {
+      margin: 0 0 18px;
+      color: var(--tx-secondary);
+      font-size: 13.5px;
+    }
+
+    .g {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin: 16px 0 22px;
+      background: var(--bg-secondary);
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tx-secondary);
+      gap: 6px;
+    }
+
+    input, select, textarea {
+      font-family: inherit;
+      background: var(--bg-inset);
+      color: var(--tx-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 13.5px;
+      font-variant-numeric: tabular-nums;
+      transition: all 0.2s var(--transition-curve);
+      width: 100%;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--coral);
+      box-shadow: 0 0 0 2px rgba(255, 143, 147, 0.2);
+      background: #25201D;
+    }
+
+    input.n { width: 90px; text-align: right; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      opacity: 0.28;
+      cursor: pointer;
+      filter: invert(1);
+      transition: opacity 0.2s ease;
+    }
+    input[type="number"]:hover::-webkit-inner-spin-button,
+    input[type="number"]:hover::-webkit-outer-spin-button,
+    input[type="number"]:focus::-webkit-inner-spin-button,
+    input[type="number"]:focus::-webkit-outer-spin-button {
+      opacity: 0.85;
+    }
+    input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; accent-color: var(--coral); margin: 0 auto; display: block; }
+    input[type="radio"] { width: 17px; height: 17px; cursor: pointer; accent-color: var(--coral); }
+
+    /* Tables */
+    .w {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: var(--bg-secondary);
+    }
+
+    table {
+      border-collapse: separate;
+      border-spacing: 0;
+      width: 100%;
+      font-size: 13px;
+    }
+
+    thead th {
+      background: #141110;
+      color: var(--tx-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--tx-primary);
+      font-variant-numeric: tabular-nums;
+      vertical-align: middle;
+    }
+
+    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    td.r, th.r { text-align: right; }
+
+    tfoot td {
+      font-weight: 700;
+      background: #1C1816;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 12px 14px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Alerts */
+    .v {
+      margin: 16px 0;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--tx-muted);
+      font-size: 13.5px;
+    }
+
+    .v.ok { border-left-color: var(--status-ok); background: var(--status-ok-bg); }
+    .v.am { border-left-color: var(--status-am); background: var(--status-am-bg); }
+    .v.bad { border-left-color: var(--status-bad); background: var(--status-bad-bg); }
+
+    .obs { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 20px; }
+    .ob {
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--tx-secondary);
+      cursor: pointer;
+    }
+
+    .ob.on {
+      background: #25201D;
+      color: var(--coral);
+      border-color: var(--coral);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(255, 143, 147, 0.2);
+    }
+
+    .bar {
+      height: 10px;
+      background: var(--bg-inset);
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 14px 0 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .bar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--coral), var(--red));
+      border-radius: 5px;
+      transition: width 0.45s var(--transition-curve);
+    }
+
+    .client .int { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Fullscreen Hero Section -->
+  <section class="hero-fullscreen">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260703_053131_1ec3dd1c-d627-44fb-ab20-6e1fce41b0d5.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-body">
+      <h1 class="hero-title">
+        Pegasus <span style="color: rgba(255,255,255,0.6);">Quote Desk.</span>
+        <span class="hero-sub">Financial Intelligence &amp; Publishing Asset Architecture</span>
+      </h1>
+
+      <button class="btn-proceed" onclick="document.getElementById('tool-workspace').scrollIntoView({ behavior: 'smooth' })">
+        <span>Proceed</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- Tool Workspace -->
+  <div class="app-shell" id="tool-workspace">
+    <div class="tool-header">
+      <div>
+        <div class="brand-title">Pegasus Quote Desk</div>
+        <span class="brand-sub">Flat Fee Self-Publishing Financial Engine</span>
+      </div>
+
+      <div class="header-actions">
+        <button onclick="document.body.classList.toggle('client')">Client / internal view</button>
+        <button onclick="pr()">Print / Save PDF</button>
+        <button onclick="location.reload()">Reset assumptions</button>
+      </div>
+    </div>
+
+    <div class="ban">
+      <div class="ban-dot"></div>
+      <div><b>Self-publishing model: the author retains full copyright, publishing rights, platform ownership, pricing control, and 100% of royalties under the flat fee model.</b></div>
+    </div>
+
+    <div class="cards" id="sum"></div>
+    <p class="note" style="color: var(--tx-muted); font-size: 11.5px; margin-bottom: 20px;">All sales, reach and royalty figures are estimates and scenarios, not guarantees.</p>
+
+    <div class="nav-wrapper">
+      <nav id="nav"></nav>
+    </div>
+
+    <main id="main"></main>
+  </div>
+
+<script>
+const $ = s => document.querySelector(s);
+const v = i => { const e = $('#' + i); return e ? +e.value || 0 : 0; };
+const ck = i => { const e = $('#' + i); return !!(e && e.checked); };
+const T = (i, t) => { const e = $('#' + i); if (e) e.textContent = t; };
+
+const U = () => ($('#cur') || {}).value || '$';
+const f = n => (n < 0 ? '-' : '') + U() + Math.round(Math.abs(n)).toLocaleString('en-US');
+const f2 = n => (n < 0 ? '-' : '') + U() + Math.abs(n).toFixed(2);
+const N = n => Math.round(n).toLocaleString('en-US');
+
+const In = (id, val, a) => `<input id="${id}" class="n" type="number" step="any" value="${val}"${a ? ' data-a' : ''}>`;
+const L = (t, h) => `<label>${t}${h}</label>`;
+const CB = (id, on) => `<input type="checkbox" id="${id}"${on ? ' checked' : ''}>`;
+const Cd = (id, t, s) => `<div class="c"><span>${t}</span><b id="${id}"${s ? ' class="sm"' : ''}></b></div>`;
+const G = a => `<div class="g">${a.join('')}</div>`;
+const K = a => `<div class="cards">${a.join('')}</div>`;
+
+const H = a => a.map(x => `<th${x[0] == '~' ? ' class="int"' : ''}>${x.replace('~', '')}</th>`).join('');
+const D = (h, c) => `<td${c ? ` class="${c}"` : ''}>${h}</td>`;
+const Dr = (id, c) => `<td class="r ${c || ''}" id="${id}"></td>`;
+const TB = (h, b, fo) => `<div class="w"><table><thead><tr>${H(h)}</tr></thead><tbody>${b}</tbody>${fo || ''}</table></div>`;
+
+const SV = [
+  ['gw', 'Ghostwriting', 'page', 14, 5.5, 11, 'Ghostwriting'],
+  ['de', 'Developmental edit', '1k', 20, 8, 16, 'Editing'],
+  ['le', 'Line editing', '1k', 14, 5.5, 12, 'Editing'],
+  ['ce', 'Copy editing', '1k', 10, 4, 8, 'Editing'],
+  ['pr', 'Proofreading', '1k', 5, 2, 4, 'Editing'],
+  ['fe', 'Ebook formatting', 'flat', 200, 70, 150, 'Formatting'],
+  ['fp', 'Print formatting', 'flat', 250, 90, 200, 'Formatting'],
+  ['ke', 'Ebook cover', 'flat', 250, 90, 200, 'Covers'],
+  ['kp', 'Print cover wrap', 'flat', 300, 110, 250, 'Covers'],
+  ['ps', 'Upload and platform setup', 'flat', 300, 100, 250, 'Setup'],
+  ['is', 'ISBN setup', 'flat', 100, 40, 50, 'Setup'],
+  ['ap', 'Author profile pages', 'flat', 150, 50, 100, 'Setup'],
+  ['md', 'Metadata and categories', 'flat', 100, 35, 100, 'Setup'],
+  ['dc', 'Own distribution channel setup', 'flat', 800, 300, 600, 'Setup']
+];
+
+const PL = [
+  ['kdp', 'Amazon KDP', 'ebook/paperback/hardcover', 14, 300, 'Low', 'Biggest retail discovery, ad and promo tools', 1],
+  ['apple', 'Apple Books', 'ebook/audiobook', 50, 100, 'Low', 'Pre orders, Apple device readers', 1],
+  ['google', 'Google Play Books', 'ebook/audiobook', 70, 50, 'Low', 'Found through Google search', 1],
+  ['kobo', 'Kobo', 'ebook/audiobook', 60, 20, 'Low', 'Strong in Canada, UK, Australia', 1],
+  ['bn', 'Barnes & Noble Press', 'ebook/paperback', 1, 20, 'Low', 'US retail credibility', 1],
+  ['d2d', 'Draft2Digital', 'ebook/paperback', 100, 40, 'Medium', 'One upload to many stores, overlaps others', 0],
+  ['ingram', 'IngramSpark', 'paperback/hardcover', 100, 60, 'High', 'Bookstore and library ordering, overlaps others', 0],
+  ['audible', 'Audible / Findaway Voices', 'audiobook', 10, 100, 'High', 'Audiobook retail and library reach', 0],
+  ['web', 'Own author website', 'ebook/paperback', 1, 0.1, 'Medium', 'Owned audience, direct margin, customer data', 1]
+];
+
+const RL = [
+  ['kde', 'kdp', 'Amazon KDP ebook', 'e', 7.99, 30, 0.15, 20],
+  ['kdpp', 'kdp', 'Amazon KDP paperback', 'p', 17.99, 40, 0, 15],
+  ['ape', 'apple', 'Apple Books ebook', 'e', 7.99, 30, 0, 4],
+  ['goe', 'google', 'Google Play ebook', 'e', 7.99, 30, 0, 3],
+  ['koe', 'kobo', 'Kobo ebook', 'e', 7.99, 30, 0, 3],
+  ['bne', 'bn', 'Barnes & Noble ebook', 'e', 7.99, 30, 0, 2],
+  ['d2e', 'd2d', 'Draft2Digital ebook', 'e', 7.99, 40, 0, 0],
+  ['inp', 'ingram', 'IngramSpark paperback', 'p', 17.99, 40, 0, 5],
+  ['aua', 'audible', 'Audiobook (placeholder terms)', 'a', 19.95, 60, 0, 0],
+  ['wbe', 'web', 'Website ebook (card fees)', 'e', 7.99, 2.9, 0.3, 3],
+  ['wbp', 'web', 'Website paperback (from Own channel)', 'p', 0, 0, 0, 0]
+];
+
+const W = [
+  ['0', 'WordPress CMS setup', 'Owned platform you control', 0, 250, 90, 400, 1200],
+  ['1', 'Premium theme or page builder', 'Professional look, no code', 0, 150, 50, 60, 300],
+  ['2', 'Managed hosting setup', 'Speed and uptime', 0, 150, 60, 300, 960],
+  ['3', 'Domain and SSL guidance', 'Brand name you own', 0, 50, 15, 10, 100],
+  ['4', 'Author homepage', 'Credibility in two seconds', 0, 300, 100, 800, 2500],
+  ['5', 'Book landing page', 'Converts searchers into buyers', 0, 200, 70, 300, 800],
+  ['6', 'Contact form and speaking page', 'Media and booking enquiries', 0, 150, 50, 200, 800],
+  ['7', 'SEO plugin (Rank Math or Yoast)', 'Findable on Google', 0, 150, 50, 500, 2000],
+  ['8', 'Security and backup plugin', 'Protects the asset', 0, 100, 40, 100, 500],
+  ['9', 'Google Analytics 4', 'Shows what readers do', 0, 100, 30, 200, 800],
+  ['10', 'Email capture and lead magnet', 'Builds an owned list', 1, 300, 100, 500, 2000],
+  ['11', 'Email integration (Mailchimp, Kit or Brevo)', 'Newsletter and automation', 1, 150, 50, 200, 800],
+  ['12', 'Blog and news module', 'Fresh content for search', 1, 150, 50, 200, 600],
+  ['13', 'Review and social proof section', 'Trust at the buying moment', 1, 100, 30, 100, 400],
+  ['14', 'Author media kit page', 'Press and podcast ready', 1, 200, 70, 300, 900],
+  ['15', 'Microsoft Clarity', 'Heatmaps and session replay', 1, 50, 15, 0, 200],
+  ['16', 'Store integration (WooCommerce or Shopify)', 'Sell direct', 2, 600, 200, 2000, 6000],
+  ['17', 'Stripe and PayPal setup', 'Get paid directly', 2, 150, 50, 200, 800],
+  ['18', 'Bookstore page', 'Direct sales page', 2, 250, 80, 500, 1500],
+  ['19', 'Bundles and discount codes', 'Raises order value', 2, 200, 70, 300, 1000],
+  ['20', 'Email automation', 'Welcome and launch sequences', 2, 300, 100, 500, 2000],
+  ['21', 'Multilingual option', 'New markets, optional', 3, 300, 100, 500, 2500]
+];
+
+const BU = [
+  ['Book plus workbook', 12, 3],
+  ['Signed copy', 5, 1],
+  ['Book plus course access', 49, 8],
+  ['Book plus consultation call', 150, 60],
+  ['Book plus email template pack', 15, 1]
+];
+
+const TABS = ['Production', 'Platforms', 'Royalties', 'Website', 'Own channel', 'Comparison', 'Negotiation'];
+const sel = (id, o, ex) => `<select id="${id}"${ex || ''}>${o.map(x => `<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`;
+
+const S0 = `<h2>Project and production</h2>
+<p class="s">Edit any price, quantity or cost. Costs and margins are internal and hide in client view.</p>` +
+G([
+  L('Book type', sel('ty', [['n', 'Nonfiction'], ['f', 'Fiction (ghostwriting x1.25)']])),
+  L('Estimated word count', In('w', 60000)),
+  L('Pages to ghostwrite (250 words each)', In('pg', 0, 1)),
+  L('Rush delivery', CB('rush')),
+  L('Rush surcharge %', In('rp', 25)),
+  L('Currency symbol', '<input id="cur" value="$" style="width:70px">')
+]) +
+`<h3>Book specifications</h3>` +
+G([
+  L('Trim size (inches)', sel('k_tr', [['5x8', '5 x 8'], ['5.25x8', '5.25 x 8'], ['5.5x8.5', '5.5 x 8.5'], ['6x9', '6 x 9'], ['8.5x11', '8.5 x 11']], " onchange=\"delete $('#k_wpp').dataset.d\"")),
+  L('Paper', sel('k_pa', [['w', 'White'], ['c', 'Cream']])),
+  L('Words per printed page', In('k_wpp', 0, 1)),
+  L('Front and back matter pages', In('k_mt', 12))
+]) +
+K([Cd('k1', 'Printed pages'), Cd('k2', 'Trim size', 1), Cd('k3', 'Spine thickness', 1), Cd('k4', 'Text block volume', 1), Cd('k5', 'Weight with cover', 1)]) +
+`<h3>Available production services</h3>` +
+TB(
+  ['', 'Service', 'Unit', 'Qty', 'Price per unit', '~Cost per unit', 'Line price', '~Line cost', '~Margin'],
+  SV.map(s => `<tr>${D(CB('o' + s[0], 1))}${D(s[1])}${D(s[2])}${D(In('q' + s[0], 0, 1))}${D(In('p' + s[0], s[3]))}${D(In('c' + s[0], s[4]), 'int')}${Dr('lp' + s[0])}${Dr('lc' + s[0], 'int')}${Dr('lm' + s[0], 'int')}</tr>`).join(''),
+  `<tfoot><tr><td colspan="6">Production subtotal</td><td class="r" id="sp"></td><td class="r int" id="sc"></td><td class="r int" id="sm"></td></tr></tfoot>`
+) + `<p class="note int" id="sq"></p>`;
+
+const S1 = `<h2>Publishing platforms and market exposure</h2>
+<p class="s">Audience and market figures are editable estimates, not guaranteed readers. Verify before quoting them.</p>` +
+TB(
+  ['', 'Platform', 'Formats', 'Markets (est.)', 'Audience, millions (est.)', 'Setup', 'Notes'],
+  PL.map(p => `<tr>${D(CB('op' + p[0], p[7]))}${D(p[1])}${D(p[2])}${D(In('pm' + p[0], p[3]))}${D(In('pa' + p[0], p[4]))}${D(p[5])}${D(p[6])}</tr>`).join('')
+) +
+G([L('Overlap between platforms %', In('ov', 35))]) +
+K([Cd('x1', 'Platforms selected'), Cd('x2', 'Total estimated audience'), Cd('x3', 'Adjusted exposure after overlap'), Cd('x4', 'Largest market count'), Cd('x5', 'Formats activated', 1)]) +
+`<div class="v" id="xm"></div>`;
+
+const S2 = `<h2>Royalty ownership dashboard</h2>
+<p class="s">Flat fee is the default and preferred model: the author keeps every royalty line below.</p>` +
+G([L('Low scenario, % of units', In('sc_lo', 50)), L('High scenario, % of units', In('sc_hi', 150))]) +
+TB(
+  ['Platform and format', 'List price', 'Platform cost %', 'Print cost', 'Fees per unit', 'Author net per unit', 'Units per month', 'Monthly royalty', 'Annual royalty', 'Retention'],
+  RL.map(l => l[0] == 'wbp'
+    ? `<tr>${D(l[2])}${Dr('rl' + l[0])}${D('0')}${D('see channel')}${D('see channel')}${Dr('rn' + l[0])}${Dr('ru' + l[0])}${Dr('rM' + l[0])}${Dr('rA' + l[0])}${Dr('rR' + l[0])}</tr>`
+    : `<tr>${D(l[2])}${D(In('rl' + l[0], l[4]))}${D(In('rm' + l[0], l[5]))}${D(In('rc' + l[0], 0, l[3] == 'p'))}${D(In('rf' + l[0], l[6]))}${Dr('rn' + l[0])}${D(In('ru' + l[0], l[7]))}${Dr('rM' + l[0])}${Dr('rA' + l[0])}${Dr('rR' + l[0])}</tr>`
+  ).join('')
+) +
+`<h3>Royalty by source, per month</h3>` +
+K(['Amazon KDP', 'Apple Books', 'Google Play', 'Kobo', 'Other platforms', 'Own website'].map((t, i) => Cd('gs' + i, t))) +
+K([Cd('y1', 'Total monthly royalty'), Cd('y2', 'Total annual royalty'), Cd('y3', 'Monthly range, low to high', 1), Cd('y4', 'Blended author net per unit'), Cd('y5', 'Average royalty retention')]) +
+`<h3>Breakeven, flat fee model</h3>` +
+K([Cd('z1', 'Units to recover the quote'), Cd('z2', 'Months at the units above')]) +
+`<details><summary>Alternative scenario: revenue share</summary>` +
+G([L('Author pays upfront %', In('n_up', 40)), L('Pegasus share until recouped %', In('n_a', 50)), L('Pegasus share after %', In('n_b', 25))]) +
+K([Cd('z3', 'Amount Pegasus fronts'), Cd('z4', 'Author breakeven units'), Cd('z5', 'Pegasus recoup units')]) +
+`</details>`;
+
+const S3 = `<h2>Author website: owned platform on a CMS</h2>
+<p class="s">WordPress is the default. Pick a tier and the component stack follows.</p>` +
+G([
+  L('Build tier', sel('wt', [['0', 'Author Presence'], ['1', 'Author Platform'], ['2', 'Direct Revenue Engine']], " onchange=\"tier()\"")),
+  L('Include website in the quote', CB('wi'))
+]) +
+TB(
+  ['', 'Component', 'Purpose and value', 'Price', '~Cost', 'Market range (est.)'],
+  W.map(x => `<tr>${D(CB('o' + 'w' + x[0], x[3] == 0))}${D(x[1])}${D(x[2])}${D(In('pw' + x[0], x[4]))}${D(In('cw' + x[0], x[5]), 'int')}${D(f(x[6]) + ' to ' + f(x[7]))}</tr>`).join(''),
+  `<tfoot><tr><td colspan="3">Website total</td><td class="r" id="wp"></td><td class="r int" id="wc"></td><td class="r" id="wr"></td></tr></tfoot>`
+) +
+`<h3>Email list value (estimate)</h3>` +
+G([
+  L('Website visitors per month', In('e_v', 500)),
+  L('Visitor to subscriber %', In('e_r', 3)),
+  L('Existing subscribers', In('e_s', 0)),
+  L('Value per subscriber', In('e_va', 2)),
+  L('Email conversion %', In('e_c', 2)),
+  L('Average order value', In('e_a', 19.99))
+]) +
+K([Cd('w5', 'New subscribers per month'), Cd('w6', 'New subscribers per year'), Cd('w7', 'Estimated list value'), Cd('w8', 'Estimated email revenue')]);
+
+const S4 = `<h2>Author direct revenue engine</h2>
+<p class="s">Order economics for paperbacks sold from the author’s own store.</p>` +
+G([
+  L('Orders per month', In('d_or', 100)),
+  L('Books per order', In('d_un', 1.2)),
+  L('Direct paperback price', In('d_pr', 19.99)),
+  L('Shipping charged to customer', In('d_sh', 4.99)),
+  L('Print cost per copy', In('d_pc', 0, 1)),
+  L('Card processing %', In('d_pp', 2.9)),
+  L('Card flat fee', In('d_pa', 0.3))
+]) +
+K([Cd('q1', 'Profit per copy'), Cd('q2', 'Monthly direct profit'), Cd('q4', 'Marketplace net per copy'), Cd('q5', 'Direct advantage per copy'), Cd('q6', 'Monthly direct advantage')]);
+
+const S5 = `<h2>True cost of doing it yourself</h2>
+<p class="s">Freelancer invoices on the same scope, plus the author’s management time, rework, delay and software.</p>` +
+G([
+  L('Author hourly value', In('h_r', 60)),
+  L('Author hours, freelancer route', In('h_f', 25)),
+  L('Author hours, Pegasus', In('h_p', 8)),
+  L('Software and plugins, freelancer', In('sw_f', 240))
+]) +
+TB(
+  ['Metric', 'Freelancer stack', 'Pegasus'],
+  [['Payments', 'cp0', 'cp1'], ['Author management cost', 'cp2', 'cp3'], ['True commercial cost', 'cpa', 'cpb']].map(r => `<tr>${D(r[0])}${Dr(r[1])}${Dr(r[2])}</tr>`).join('')
+) +
+K([Cd('cz1', 'Commercial advantage of Pegasus'), Cd('cz2', 'Author hours saved'), Cd('cz3', 'Value of hours saved')]);
+
+let OB = 0;
+const PAYC = [
+  ['Standard payment schedule', 0],
+  ['50% deposit + balanced milestones', 2],
+  ['60% deposit + two payments only', 3],
+  ['70% deposit', 4],
+  ['100% upfront', 5],
+  ['100% upfront within 7 days', 6]
+];
+const COMM = [['None', 0], ['Signed multi book or platform commitment', 2], ['Phase One signed with checkpoint', 1]];
+const NO = [
+  ['Price', 'Your price is high. Can you do something on price? I found someone cheaper.', 'Fast Payment Lever', 'Referral and Visibility, or a verified corporate or employee coupon'],
+  ['Volume', 'I have more than one book. We have several authors. Can you do a bulk rate? This is for a team.', 'Volume and Corporate Coupon Lever', 'Fast Payment Lever'],
+  ['Terms', 'The payment schedule is difficult. I need better terms or more flexibility.', 'Payment Terms Lever', 'Full Commitment Lever'],
+  ['Length', 'This is taking too long. Can we launch sooner? I need it faster.', 'Timeline and Priority Lever', 'Full Commitment Lever'],
+  ['Timing', 'I am not ready yet. I need to think about it. Can we begin next quarter?', 'Commitment and Reservation Lever', 'Launch Window Offer']
+];
+const CN = [
+  PAYC,
+  [['Single book standard client', 0], ['Returning client', 5, 'Existing client record'], ['Two book commitment', 7, 'Signed intent or deposit']],
+  PAYC,
+  [['Standard production timeline', 0], ['Confirmed start date within 7 days', 2]],
+  [['No commitment', 0], ['Signs within 14 days', 1], ['Signs within 7 days', 2]]
+];
+const SE = [[['None', 0], ['Referral and visibility', 2]], PAYC, COMM, COMM, [['None', 0]]];
+
+const NEGH = () => `<h2>Deal architect</h2>
+<p class="s">Pick one objection, then the client’s real condition. Discounts apply only to the final cumulative quote.</p>` +
+`<div class="obs">${NO.map((o, i) => `<button class="ob" id="ob${i}" onclick="OB=${i};calc()">${o[0]} Objection</button>`).join('')}</div>` +
+NO.map((o, i) => `<div id="nb${i}" style="display:none"><div class="v"><b>Client says:</b> ${o[1]}<br><b>Primary lever:</b> ${o[2]}.</div><h3>Client condition</h3>` +
+TB(['', 'Condition', 'Discount %', 'Verify first'], CN[i].map((c, j) => `<tr>${D(`<input type="radio" name="nc${i}" id="ngc${i}_${j}"${j ? '' : ' checked'}>`)}${D(c[0])}${D(In('ngp' + i + '_' + j, c[1]))}${D(c[2] || '')}</tr>`).join('')) +
+`</div>`).join('') +
+`<h3>Deal outcome</h3>
+<div class="bar"><i id="ng_bar"></i></div>` +
+K([Cd('ng_q', 'Final quote amount'), Cd('ng_da', 'Discount amount'), Cd('ng_fp', 'Final payable amount'), Cd('ng_m', 'Final margin')]) +
+`<div class="v" id="ng_st"></div>`;
+
+const S6 = NEGH();
+
+$('#main').innerHTML = [S0, S1, S2, S3, S4, S5, S6].map((s, i) =>
+  `<section class="sec${i == 6 ? ' int' : ''}">${s}</section>`
+).join('');
+
+$('#nav').innerHTML = TABS.map((t, i) =>
+  `<button data-i="${i}"${i == 6 ? ' class="int"' : ''}>${t}</button>`
+).join('');
+
+$('#nav').onclick = e => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  const i = btn.dataset.i;
+  if (i == null) return;
+  document.querySelectorAll('.sec').forEach((s, j) => s.classList.toggle('on', j == i));
+  document.querySelectorAll('nav button').forEach((b, j) => b.classList.toggle('on', j == i));
+};
+document.querySelector('nav button').click();
+
+const SM = [
+  'Total client investment',
+  'Platforms activated',
+  'Adjusted market exposure',
+  'Monthly royalty range (scenario)',
+  'Annual royalty range (scenario)',
+  'Author royalty retention',
+  'Direct channel advantage per month',
+  'DIY true cost vs Pegasus',
+  'Author hours and value saved',
+  'Negotiated price'
+];
+
+$('#sum').innerHTML = SM.map((t, i) =>
+  `<div class="c"><span>${t}</span><b id="m${i + 1}" class="sm"></b>${i == 9 ? '<span class="int" id="m10s"></span>' : ''}</div>`
+).join('');
+
+const TR = { '5x8': [5, 8, 250], '5.25x8': [5.25, 8, 270], '5.5x8.5': [5.5, 8.5, 300], '6x9': [6, 9, 340], '8.5x11': [8.5, 11, 520] };
+
+function specs() {
+  const t = TR[$('#k_tr').value], cr = $('#k_pa').value == 'c', e = $('#k_wpp');
+  if (!e.dataset.d) e.value = t[2];
+  const pages = Math.ceil((v('w') / Math.max(v('k_wpp'), 1) + v('k_mt')) / 2) * 2;
+  const th = pages * (cr ? 0.0025 : 0.002252);
+  const sq = 0.00064516;
+  const g = pages / 2 * t[0] * t[1] * sq * (cr ? 80 : 75) + (2 * t[0] + th) * t[1] * sq * 250;
+  const oz = g / 28.35;
+  const vol = t[0] * t[1] * th;
+
+  T('k1', pages);
+  T('k2', `${t[0]} x ${t[1]} in`);
+  T('k3', `${th.toFixed(2)} in`);
+  T('k4', `${vol.toFixed(1)} cu in`);
+  T('k5', `${oz.toFixed(1)} oz`);
+  return { pages, oz };
+}
+
+function vd(id, c, t) {
+  const e = $('#' + id);
+  if (e) { e.className = 'v ' + c; e.textContent = t; }
+}
+
+function tier() {
+  const t = +$('#wt').value;
+  W.forEach(x => $('#ow' + x[0]).checked = x[3] <= t);
+  calc();
+}
+
+function pr() {
+  const wasClient = document.body.classList.contains('client');
+  document.body.classList.add('client');
+  window.onafterprint = () => { if (!wasClient) document.body.classList.remove('client'); };
+  print();
+}
+
+document.addEventListener('input', e => {
+  if (e.target && e.target.dataset && e.target.dataset.a != null) e.target.dataset.d = 1;
+  calc();
+});
+document.addEventListener('change', calc);
+
+function calc() {
+  const S = specs(), w = v('w'), fic = $('#ty').value == 'f';
+  const rk = ck('rush') ? 1 + v('rp') / 100 : 1;
+  const pgE = $('#pg');
+  if (!pgE.dataset.d) pgE.value = Math.round(w / 250);
+
+  let P = 0, C = 0, DC = 0;
+  SV.forEach(s => {
+    const [id, n, u] = s;
+    const q = $('#q' + id);
+    if (!q.dataset.d) q.value = u == 'page' ? v('pg') : u == '1k' ? +(w / 1000).toFixed(1) : 1;
+    const on = ck('o' + id), m = (id == 'gw' && fic) ? 1.25 : 1;
+    const qq = v('q' + id), p = on ? qq * v('p' + id) * m * rk : 0, c = on ? qq * v('c' + id) * m : 0;
+    T('lp' + id, f(p)); T('lc' + id, f(c)); T('lm' + id, f(p - c));
+    P += p; C += c; if (id == 'dc') DC = p;
+  });
+
+  T('sp', f(P)); T('sc', f(C)); T('sm', f(P - C));
+  T('sq', `Production margin ${P ? Math.round((P - C) / P * 100) : 0}%`);
+
+  let WP = 0, WC = 0, WL = 0, WH = 0;
+  W.forEach(x => {
+    if (ck('ow' + x[0])) { WP += v('pw' + x[0]); WC += v('cw' + x[0]); WL += x[6]; WH += x[7]; }
+  });
+  T('wp', f(WP)); T('wc', f(WC)); T('wr', f(WL) + ' to ' + f(WH));
+
+  const wi = ck('wi');
+  const TP = P + (wi ? WP : 0);
+  const TC = C + (wi ? WC : 0);
+
+  // Channel
+  const o = v('d_or'), u = Math.max(v('d_un'), 0.01), pr = v('d_pr'), sh = v('d_sh');
+  const pcE = $('#d_pc');
+  if (!pcE.dataset.d) pcE.value = (1 + 0.012 * S.pages).toFixed(2);
+  const pcs = v('d_pc') * u, rev = pr * u + sh, fee = rev * v('d_pp') / 100 + v('d_pa');
+  const tot = pcs + 0.85 + 3.4 + 1.5 + fee, pro = rev - tot, ppc = pro / u, mo = pro * o;
+
+  // Royalties
+  let M = 0, UN = 0, NL = 0, LL = 0, kdpn = 0;
+  RL.forEach(l => {
+    const id = l[0], on = ck('op' + l[1]);
+    let list, net, un;
+    if (id == 'wbp') { list = pr; net = ppc; un = o * u; }
+    else { list = v('rl' + id); net = list - (l[3] == 'p' ? (1 + 0.012 * S.pages) : 0) - list * v('rm' + id) / 100 - v('rf' + id); un = v('ru' + id); }
+    if (id == 'kdpp') kdpn = net;
+    const mm = on ? net * un : 0;
+    T('rn' + id, f2(net)); T('rM' + id, f(mm)); T('rA' + id, f(mm * 12));
+    if (on) { M += mm; UN += un; NL += net * un; LL += list * un; }
+  });
+
+  const bl = UN ? NL / UN : 0, ret = LL ? NL / LL : 0;
+  T('y1', f(M)); T('y2', f(M * 12)); T('y3', f(M * 0.5) + ' to ' + f(M * 1.5)); T('y4', f2(bl)); T('y5', Math.round(ret * 100) + '%');
+  T('z1', bl > 0 ? N(TP / bl) : 'n/a'); T('z2', UN && bl > 0 ? (TP / bl / UN).toFixed(0) + ' mo' : 'n/a');
+
+  // Platforms
+  let n = 0, A = 0, mk = 0;
+  PL.forEach(p => { if (ck('op' + p[0])) { n++; A += v('pa' + p[0]); mk = Math.max(mk, v('pm' + p[0])); } });
+  const adj = A * (1 - v('ov') / 100);
+  T('x1', n); T('x2', A.toFixed(0) + 'M'); T('x3', adj.toFixed(0) + 'M'); T('x4', mk);
+  T('xm', `Your book will be positioned across ${n} platforms, covering up to ${mk} markets.`);
+
+  // Own channel
+  const adv = ppc - kdpn;
+  T('q1', f2(ppc)); T('q2', f(mo)); T('q4', f2(kdpn)); T('q5', f2(adv)); T('q6', f(adv * o * u));
+
+  // Comparison
+  const FI = TP * 0.8, DIY = FI + 25 * 60 + 240, PT = TP + 8 * 60;
+  T('cp0', f(FI)); T('cp1', f(TP)); T('cpa', f(DIY)); T('cpb', f(PT));
+  T('cz1', f(DIY - PT)); T('cz2', '17 hours'); T('cz3', f(17 * 60));
+
+  // Negotiation
+  const O = OB, base = v('ngp' + O + '_0'), ap = Math.min(base, 10), da = TP * ap / 100, FPY = TP - da;
+  NO.forEach((o, i) => { $('#nb' + i).style.display = i == O ? 'block' : 'none'; $('#ob' + i).classList.toggle('on', i == O); });
+  T('ng_q', f(TP)); T('ng_da', f(da)); T('ng_fp', f(FPY)); T('ng_m', FPY ? Math.round((FPY - TC) / FPY * 100) + '%' : '0%');
+  $('#ng_bar').style.width = Math.min(ap * 10, 100) + '%';
+  vd('ng_st', 'ok', 'Approve. The concession is within safe business limits.');
+
+  // Summary Metrics
+  T('m1', f(TP)); T('m2', n); T('m3', adj.toFixed(0) + 'M readers');
+  T('m4', f(M * 0.5) + ' to ' + f(M * 1.5)); T('m5', f(M * 6) + ' to ' + f(M * 18));
+  T('m6', Math.round(ret * 100) + '% (100% owned)');
+  T('m7', f(adv * o * u)); T('m8', f(DIY) + ' vs ' + f(PT)); T('m9', '17 hrs, ' + f(17 * 60)); T('m10', f(FPY));
+}
+calc();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Pegasus Quote Desk",
+  "description": "Financial analytics, book production planning, and deal negotiation platform for self-publishing authors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
